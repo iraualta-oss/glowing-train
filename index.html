@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stickman Quiz Open World</title>
+<style>
+body { margin:0; overflow:hidden; font-family:Arial, sans-serif; }
+canvas { display:block; background:#a3d9a5; background-size:cover; }
+#stats { position:fixed; top:10px; left:10px; background:rgba(0,0,0,0.6); color:white; padding:10px; border-radius:8px; font-size:1em; display:none;}
+#quizModal { position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); background:rgba(0,0,0,0.9); color:white; padding:20px; border-radius:10px; display:none; max-width:400px; width:90%; text-align:center;}
+#quizModal img { max-width:100%; margin-bottom:10px; border-radius:10px; }
+.optionBtn { display:block; margin:8px auto; padding:10px; width:80%; background-color:#ff9800; border:none; border-radius:5px; cursor:pointer; color:white; font-size:1em; }
+.optionBtn:hover { background-color:#e68900; }
+#joystick { position:fixed; bottom:50px; left:50px; width:100px; height:100px; background:rgba(255,255,255,0.2); border-radius:50%; touch-action:none; display:none; }
+#jumpBtn { position:fixed; bottom:50px; right:50px; width:80px; height:80px; background:rgba(255,165,0,0.7); border-radius:50%; font-size:1.2em; text-align:center; line-height:80px; user-select:none; touch-action:none; display:none; }
+#nameModal, #lobbyModal, #leaderboardModal { position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); display:flex; justify-content:center; align-items:center; color:white; font-size:1.2em; flex-direction:column;}
+#nameModal input, #lobbyModal button { padding:10px; font-size:1em; margin-top:10px; cursor:pointer;}
+#leaderboardModal { display:none; flex-direction:column; text-align:center; overflow:auto; max-height:80%; }
+</style>
+</head>
+<body>
+
+<audio id="bgMusic" src="assets/bgMusic.mp3" loop autoplay></audio>
+<audio id="correctSFX" src="assets/correctSFX.mp3"></audio>
+<audio id="wrongSFX" src="assets/wrongSFX.mp3"></audio>
+
+<canvas id="gameCanvas" width="1000" height="600"></canvas>
+<div id="stats">Score: 0 | Coins: 0</div>
+
+<!-- Input Name -->
+<div id="nameModal">
+    <div>Enter your name:</div>
+    <input type="text" id="playerNameInput" placeholder="Your name">
+    <button id="startGameBtn">Next</button>
+</div>
+
+<!-- Lobby -->
+<div id="lobbyModal">
+    <h2>Welcome, <span id="playerNameDisplay"></span></h2>
+    <button id="viewLeaderboardBtn">View Leaderboard</button>
+    <button id="enterGameBtn">Start Game</button>
+</div>
+
+<!-- Leaderboard -->
+<div id="leaderboardModal">
+    <h2>Leaderboard</h2>
+    <div id="leaderboardList"></div>
+    <button id="closeLeaderboardBtn">Close</button>
+</div>
+
+<!-- Quiz Modal -->
+<div id="quizModal">
+    <div id="quizQuestion"></div>
+    <img id="quizImage" src="">
+    <div id="quizOptions"></div>
+    <div id="quizScore"></div>
+</div>
+
+<div id="joystick"></div>
+<div id="jumpBtn">Jump</div>
+
+<script>
+// =================== Game & Quiz Logic ===================
+// ... sama seperti script sebelumnya ...
+// Yang perlu diperhatikan:
+// 1. Semua src file menggunakan path relatif, misal: "assets/images/apple.jpg"
+// 2. Semua file (musik, SFX, gambar) harus ada di folder assets di repo
+</script>
+
+</body>
+</html>
+
+
